@@ -2,7 +2,13 @@
 
 A Find and Replace panel and a Go to line bar for CodeMirror 6, in place of the ones `@codemirror/search` draws. Built for the Squiffy editor, and meant for Quest Viva's too.
 
-It has **no Squiffy imports** and no framework: the panels are plain DOM, so it builds with `tsc` and works in any CodeMirror 6 editor. For now it's a private workspace, versioned with the rest of the repo. The plan is to move it to a repo of its own, shared by both editors, once Quest Viva uses it.
+It has **no Squiffy imports** and no framework: the panels are plain DOM, so it builds with `tsc` and works in any CodeMirror 6 editor. It started in the Squiffy repo and now lives in [editor-kit](https://github.com/textadventures/editor-kit), with the other editor parts the two apps share.
+
+```bash
+npm install @textadventures/editor-search
+```
+
+It needs `@codemirror/search`, `@codemirror/state` and `@codemirror/view`, which an editor using it has already.
 
 ```bash
 npm run build   # into dist/

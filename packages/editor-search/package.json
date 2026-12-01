@@ -1,14 +1,14 @@
 {
   "name": "@textadventures/editor-search",
-  "version": "7.0.0",
-  "private": true,
+  "version": "1.0.0",
   "description": "A Find and Replace panel and a Go to line bar for CodeMirror 6, in place of its own",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/textadventures/squiffy.git",
-    "directory": "editor-search"
+    "url": "git+https://github.com/textadventures/editor-kit.git",
+    "directory": "packages/editor-search"
   },
+  "homepage": "https://github.com/textadventures/editor-kit/tree/main/packages/editor-search#readme",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -18,6 +18,9 @@
       "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest --run",
@@ -35,5 +38,10 @@
     "jsdom": "^31.0.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "timeout": 60000
   }
 }

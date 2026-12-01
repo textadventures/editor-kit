@@ -1,0 +1,67 @@
+name: release-please
+
+# Keeps a "release PR" for each package with unreleased changes, bumping its
+# version and CHANGELOG.md from the Conventional Commits PR titles that touch
+# its directory. Merging one is that package's release: release-please tags
+# it (editor-search-v1.2.3) and the publish job below puts it on npm.
+#
+# Publishing is in this workflow, not one triggered by the tag, so it needs no
+# token that can trigger other workflows. npm trusted publishing trusts this
+# file by name (release-please.yml) in each package's settings on npmjs.com,
+# and npm exchanges the job's GitHub OIDC token for a short-lived publish
+# token. It also attaches provenance, which needs each package.json's
+# repository.url to match this repo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      # RELEASE_PAT rather than GITHUB_TOKEN: a PR opened with GITHUB_TOKEN
+      # doesn't trigger other workflows, so the release PR would never get the
+      # CI check that branch protection requires.
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          token: ${{ secrets.RELEASE_PAT }}
+
+  publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+      # publishConfig in each package.json sets access, provenance and a
+      # 60-second timeout: Sigstore's 5-second default has made provenance
+      # uploads fail with a 409 when Rekor is slow (Squiffy's 7.0.0-beta.9).
+      - name: Publish the released packages
+        env:
+          PATHS: ${{ needs.release-please.outputs.paths_released }}
+        run: |
+          for path in $(echo "$PATHS" | jq -r '.[]'); do
+            npm publish --workspace "$path"
+          done
