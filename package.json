@@ -14,7 +14,7 @@
     "@eslint/compat": "^2.0.0",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.2.1",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.51.0"
   }
 }
