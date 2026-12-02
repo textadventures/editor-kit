@@ -1,6 +1,6 @@
 {
   "name": "@textadventures/fonts",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Fonts for a game or story: finding and downloading them from Fontsource, reading the author's own font files, and writing their @font-face rules",
   "license": "MIT",
   "repository": {
