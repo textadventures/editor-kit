@@ -5,6 +5,7 @@ Editor parts shared by the [Squiffy](https://github.com/textadventures/squiffy) 
 | Package | |
 |---|---|
 | [`@textadventures/editor-search`](packages/editor-search) | A Find and Replace panel and a Go to line bar for CodeMirror 6, in place of its own |
+| [`@textadventures/fonts`](packages/fonts) | Fonts from Fontsource and from the author's own files, and their `@font-face` rules, for an editor's Fonts dialog |
 
 None of them import anything from either app.
 

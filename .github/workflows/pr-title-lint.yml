@@ -23,4 +23,5 @@ jobs:
           requireScope: false
           scopes: |
             editor-search
+            fonts
             main
