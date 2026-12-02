@@ -55,9 +55,15 @@ jobs:
       - run: npm run build
       - run: npm test
 
-      # publishConfig in each package.json sets access, provenance and a
-      # 60-second timeout: Sigstore's 5-second default has made provenance
-      # uploads fail with a 409 when Rekor is slow (Squiffy's 7.0.0-beta.9).
+      # publishConfig in each package.json sets access and provenance.
+      #
+      # Sigstore's own 5-second default timeout has made provenance uploads
+      # fail with a 409 when Rekor is slow (Squiffy's 7.0.0-beta.9, published
+      # with lerna). npm publish doesn't need help there: it passes its own
+      # options to Sigstore, whose timeout is npm's fetch-timeout, 5 minutes
+      # by default. To change it, use `--fetch-timeout <ms>` (or an
+      # npm_config_fetch_timeout env var); a "timeout" in publishConfig does
+      # nothing with npm publish, and npm 11 warns that it's unknown.
       - name: Publish the released packages
         env:
           PATHS: ${{ needs.release-please.outputs.paths_released }}
