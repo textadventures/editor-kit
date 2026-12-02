@@ -1,0 +1,38 @@
+{
+  "name": "@textadventures/fonts",
+  "version": "0.0.0",
+  "description": "Fonts for a game or story: finding and downloading them from Fontsource, reading the author's own font files, and writing their @font-face rules",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/textadventures/editor-kit.git",
+    "directory": "packages/fonts"
+  },
+  "homepage": "https://github.com/textadventures/editor-kit/tree/main/packages/fonts#readme",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest --run",
+    "dev": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "timeout": 60000
+  }
+}
